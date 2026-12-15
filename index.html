@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Na Mira — acompanhamento independente da atividade legislativa de Porto Alegre.">
+<title>Na Mira — Transparência Legislativa</title>
+<style>
+:root{--navy:#0b1730;--navy2:#122447;--blue:#2e6bff;--cyan:#53d4e8;--bg:#f3f6fb;--card:#fff;--ink:#18243a;--muted:#718096;--line:#e4eaf2;--green:#159b72;--amber:#c78b20}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.shell{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:#dce6fb;padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px}.brand-mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-size:20px;font-weight:900}.brand-name{font-size:18px;font-weight:850;letter-spacing:.5px}.brand-sub{font-size:10px;color:#91a6ca;letter-spacing:1.6px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.7px;color:#7488ad;padding:12px 12px 8px;font-weight:800}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9c8e3;text-align:left;padding:12px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1b3158;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav-icon{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:15px 11px;color:#8095b9;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:16px}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-right{display:flex;align-items:center;gap:10px}.live-dot{width:8px;height:8px;background:#20b886;border-radius:50%;display:inline-block;margin-right:7px}.status{font-size:11px;color:#277d61;background:#e8f8f1;padding:8px 11px;border-radius:20px}.avatar{height:35px;width:35px;border-radius:50%;background:#e8efff;color:#2e6bff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.content{padding:30px 34px 45px;max-width:1500px;margin:auto}.eyebrow{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:1.8px;text-transform:uppercase}.hero{background:linear-gradient(115deg,#0c1b38,#173568 70%,#174b78);border-radius:20px;padding:30px 32px;color:white;position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff16;border-radius:50%;right:30px;top:-100px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.hero h1{font-size:clamp(26px,3vw,37px);margin:9px 0 10px;letter-spacing:-1.2px}.hero p{margin:0;color:#b9c9e6;font-size:13px;max-width:570px;line-height:1.7}.hero-tag{margin-top:20px;display:inline-flex;gap:7px;align-items:center;border:1px solid #ffffff30;border-radius:30px;padding:8px 12px;font-size:11px;color:#d8e6ff}.hero-orbit{z-index:1;font-size:72px;opacity:.9;margin-right:25px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:27px 0 15px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 19px;min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:8px}.stat-icon{height:32px;width:32px;border-radius:9px;background:#edf3ff;color:#326dff;display:grid;place-items:center;font-size:16px}.stat-value{font-size:28px;font-weight:850;letter-spacing:-1px;margin:13px 0 5px}.stat-foot{font-size:10px;color:var(--muted)}.stat-foot em{font-style:normal;color:var(--amber);font-weight:700}
+.grid-two{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}.panel h3{font-size:14px;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}.bars{display:flex;align-items:flex-end;gap:14px;height:190px;padding:20px 5px 0}.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}.bar{width:min(34px,75%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#5d8cff,#2e6bff);min-height:5px}.bar-label{font-size:10px;color:var(--muted)}.legend{display:flex;gap:15px;font-size:10px;color:var(--muted);margin-top:14px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--blue);margin-right:6px}
+.activity-list{display:grid;gap:12px;margin-top:17px}.activity{display:flex;gap:11px;align-items:flex-start}.activity-icon{height:32px;width:32px;flex-shrink:0;border-radius:9px;background:#edf3ff;color:#326dff;display:grid;place-items:center}.activity strong{display:block;font-size:12px;font-weight:700}.activity small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.5}
+.table-panel{margin-top:16px;background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.table-head{padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.table-head h3{margin:0;font-size:14px}.search{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:12px;min-width:220px;outline-color:var(--blue)}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;letter-spacing:.6px;color:#8b98aa;background:#f8faff;padding:12px 20px;font-weight:800}td{padding:14px 20px;border-top:1px solid #edf1f6;font-size:12px}tbody tr:hover{background:#f8faff}.person{display:flex;align-items:center;gap:10px;font-weight:750}.person-avatar{width:30px;height:30px;border-radius:50%;background:#e8efff;color:#376dff;display:grid;place-items:center;font-size:10px;font-weight:800}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#fff5df;color:#a67414;font-weight:750}.pill.green{background:#e5f8f0;color:#13845f}.pill.blue{background:#eaf0ff;color:#416be2}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.notice{border:1px solid #f0dcae;background:#fff9e9;color:#805d16;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.6;margin-top:18px}.footer{padding:25px 0 0;color:#8995a7;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.page{display:none}.page.active{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px;font-size:11px;cursor:pointer;color:#56657b}.filter.active{background:#eaf0ff;border-color:#c8d7ff;color:#2e6bff}
+.mobile-menu{display:none;border:0;background:none;font-size:20px;cursor:pointer}
+@media(max-width:1050px){.sidebar{width:215px}.content{padding:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:5;transition:left .2s;width:250px}.sidebar.open{left:0}.topbar{padding:0 16px;height:65px}.mobile-menu{display:block}.content{padding:17px}.hero{padding:24px}.hero-orbit{display:none}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:24px}.section-head{margin-top:22px}.table-head{padding:15px}.search{width:100%;min-width:0}table{min-width:620px}.table-scroll{overflow-x:auto}.footer{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">◉</div><div><div class="brand-name">NA MIRA</div><div class="brand-sub">FISCALIZAÇÃO CIDADÃ</div></div></div>
+  <div class="nav-label">MONITORAMENTO</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="nav-icon">▦</span>Visão geral</button>
+    <button data-page="vereadores"><span class="nav-icon">♙</span>Vereadores</button>
+    <button data-page="projetos"><span class="nav-icon">▤</span>Projetos de lei</button>
+    <button data-page="votacoes"><span class="nav-icon">☑</span>Votações</button>
+    <button data-page="agenda"><span class="nav-icon">▦</span>Agenda legislativa</button>
+  </nav>
+  <div class="nav-label">DADOS E CONTROLE</div>
+  <nav class="nav">
+    <button data-page="estatisticas"><span class="nav-icon">▥</span>Estatísticas</button>
+    <button data-page="sobre"><span class="nav-icon">ⓘ</span>Sobre o projeto</button>
+  </nav>
+  <div class="side-bottom">Projeto independente de acompanhamento legislativo.<br>Dados oficiais serão referenciados e datados.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">Na Mira <span style="color:#b9c2d0">/</span> <strong id="crumb">Visão geral</strong></div></div><div class="top-right"><div class="status"><span class="live-dot"></span>Protótipo demonstrativo</div><div class="avatar">POA</div></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+  <div class="hero"><div><div class="eyebrow" style="color:#72d9ed">PORTO ALEGRE • RS</div><h1>A Câmara, sob o olhar<br>da população.</h1><p>Acompanhe projetos, votações e a atuação dos vereadores de Porto Alegre em um só lugar. Transparência para entender. Informação para fiscalizar.</p><div class="hero-tag">◉ Dados públicos • Fiscalização cidadã</div></div><div class="hero-orbit">⌖</div></div>
+  <div class="section-head"><div><h2>Painel legislativo</h2><p>Indicadores de atividade parlamentar</p></div><div class="filters"><button class="filter active">Legislatura atual</button><button class="filter">Período completo</button></div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-top">Vereadores em exercício <span class="stat-icon">♙</span></div><div class="stat-value">36</div><div class="stat-foot">Composição da Câmara • valor de referência</div></div>
+    <div class="stat"><div class="stat-top">Projetos apresentados <span class="stat-icon">▤</span></div><div class="stat-value">—</div><div class="stat-foot"><em>Aguardando integração oficial</em></div></div>
+    <div class="stat"><div class="stat-top">Votações registradas <span class="stat-icon">☑</span></div><div class="stat-value">—</div><div class="stat-foot"><em>Aguardando integração oficial</em></div></div>
+    <div class="stat"><div class="stat-top">Sessões realizadas <span class="stat-icon">▦</span></div><div class="stat-value">—</div><div class="stat-foot"><em>Aguardando integração oficial</em></div></div>
+  </div>
+  <div class="section-head"><div><h2>Atividade legislativa</h2><p>Visualização ilustrativa — sem dados oficiais carregados</p></div></div>
+  <div class="grid-two">
+    <div class="panel"><h3>Projetos por mês</h3><div class="panel-sub">Volume de proposições apresentadas</div><div class="bars" aria-label="Gráfico ilustrativo">
+      <div class="bar-group"><div class="bar" style="height:30%"></div><span class="bar-label">Jan</span></div><div class="bar-group"><div class="bar" style="height:48%"></div><span class="bar-label">Fev</span></div><div class="bar-group"><div class="bar" style="height:40%"></div><span class="bar-label">Mar</span></div><div class="bar-group"><div class="bar" style="height:67%"></div><span class="bar-label">Abr</span></div><div class="bar-group"><div class="bar" style="height:55%"></div><span class="bar-label">Mai</span></div><div class="bar-group"><div class="bar" style="height:82%"></div><span class="bar-label">Jun</span></div><div class="bar-group"><div class="bar" style="height:61%"></div><span class="bar-label">Jul</span></div><div class="bar-group"><div class="bar" style="height:90%"></div><span class="bar-label">Ago</span></div></div><div class="legend"><span>Proposições (exemplo visual)</span></div></div>
+    <div class="panel"><h3>Movimentações recentes</h3><div class="panel-sub">Últimas atividades da Câmara</div><div class="activity-list">
+      <div class="activity"><div class="activity-icon">▤</div><div><strong>Projetos e tramitações</strong><small>Os registros oficiais aparecerão aqui após a integração.</small></div></div>
+      <div class="activity"><div class="activity-icon">☑</div><div><strong>Votações em plenário</strong><small>Resultados nominais e posicionamento por parlamentar.</small></div></div>
+      <div class="activity"><div class="activity-icon">▦</div><div><strong>Sessões e agenda</strong><small>Pautas, reuniões e audiências públicas.</small></div></div>
+    </div></div>
+  </div>
+  <div class="notice"><strong>Transparência:</strong> esta versão é um protótipo de interface. Os gráficos e alguns indicadores são demonstrativos. Nenhuma estatística de desempenho parlamentar deve ser interpretada como dado real até que a fonte oficial seja integrada e validada.</div>
+</section>
+
+<section class="page" id="vereadores">
+  <div class="eyebrow">Parlamentares</div><div class="section-head"><div><h2>Vereadores de Porto Alegre</h2><p>Consulte perfis e indicadores individuais.</p></div></div>
+  <div class="table-panel"><div class="table-head"><h3>Lista parlamentar</h3><input class="search" id="searchV" placeholder="Pesquisar vereador ou partido..." aria-label="Pesquisar vereador"></div><div class="table-scroll"><table><thead><tr><th>VEREADOR</th><th>PARTIDO</th><th>PROJETOS</th><th>PARTICIPAÇÃO</th><th>PERFIL</th></tr></thead><tbody id="vereadoresBody"></tbody></table></div><div class="empty" id="vEmpty">Lista de parlamentares reais será carregada após integração com a fonte oficial.</div></div>
+</section>
+<section class="page" id="projetos">
+  <div class="eyebrow">Produção legislativa</div><div class="section-head"><div><h2>Projetos de lei</h2><p>Pesquise proposições e acompanhe a tramitação.</p></div></div>
+  <div class="table-panel"><div class="table-head"><h3>Base de projetos</h3><input class="search" id="searchP" placeholder="Pesquisar número, autor ou assunto..." aria-label="Pesquisar projeto"></div><div class="table-scroll"><table><thead><tr><th>PROCESSO</th><th>EMENTA</th><th>AUTOR</th><th>APRESENTAÇÃO</th><th>SITUAÇÃO</th></tr></thead><tbody id="projetosBody"></tbody></table></div><div class="empty">Os projetos serão importados de registros oficiais. Ainda não há dados conectados.</div></div>
+</section>
+<section class="page" id="votacoes">
+  <div class="eyebrow">Decisões em plenário</div><div class="section-head"><div><h2>Votações</h2><p>Resultados e votos nominais por vereador.</p></div></div>
+  <div class="table-panel"><div class="table-head"><h3>Histórico de votações</h3><input class="search" id="searchVote" placeholder="Pesquisar votação..." aria-label="Pesquisar votação"></div><div class="table-scroll"><table><thead><tr><th>DATA</th><th>MATÉRIA</th><th>RESULTADO</th><th>TIPO</th><th>DETALHES</th></tr></thead><tbody id="votacoesBody"></tbody></table></div><div class="empty">Votações nominais serão apresentadas quando os dados oficiais forem conectados.</div></div>
+</section>
+<section class="page" id="agenda">
+  <div class="eyebrow">Agenda pública</div><div class="section-head"><div><h2>Agenda legislativa</h2><p>Sessões, reuniões de comissão e audiências.</p></div></div><div class="panel"><h3>Agenda ainda não conectada</h3><p class="panel-sub">A agenda oficial será exibida aqui com data, horário, local e pauta.</p></div>
+</section>
+<section class="page" id="estatisticas">
+  <div class="eyebrow">Dados e indicadores</div><div class="section-head"><div><h2>Estatísticas</h2><p>Comparações transparentes, com metodologia publicada.</p></div></div><div class="grid-two"><div class="panel"><h3>Indicadores previstos</h3><div class="activity-list"><div class="activity"><div class="activity-icon">▤</div><div><strong>Projetos por autoria</strong><small>Contagem por vereador e tipo de proposição.</small></div></div><div class="activity"><div class="activity-icon">☑</div><div><strong>Participação em votações</strong><small>Presença e votos nominais, considerando sessões elegíveis.</small></div></div><div class="activity"><div class="activity-icon">↗</div><div><strong>Taxa de aprovação</strong><small>Com definição clara de universo e período analisado.</small></div></div></div></div><div class="panel"><h3>Metodologia</h3><p class="panel-sub">Os indicadores serão calculados a partir dos dados oficiais, com critérios de inclusão documentados. Projetos apresentados, aprovados, arquivados ou em tramitação serão separados.</p></div></div>
+</section>
+<section class="page" id="sobre">
+  <div class="eyebrow">Sobre o Na Mira</div><div class="section-head"><div><h2>Informação pública, em linguagem acessível.</h2><p>Plataforma independente de monitoramento legislativo.</p></div></div><div class="panel"><h3>Missão</h3><p class="panel-sub" style="line-height:1.8">O Na Mira pretende facilitar o acompanhamento da Câmara Municipal de Porto Alegre, reunindo dados públicos sobre parlamentares, projetos, votações e atividades legislativas. O portal não representa a Câmara Municipal nem qualquer partido político.</p><h3 style="margin-top:22px">Fontes e atualização</h3><p class="panel-sub" style="line-height:1.8">A versão inicial ainda não está conectada às fontes oficiais. Na versão de produção, cada informação terá indicação de fonte, data de coleta e, quando disponível, link para o documento original.</p><p><a href="https://www.camarapoa.rs.gov.br/" target="_blank" rel="noopener" style="color:#2e6bff;font-size:12px;font-weight:700">Câmara Municipal de Porto Alegre ↗</a></p></div>
+</section>
+<div class="footer"><span>NA MIRA • Projeto independente de transparência cidadã</span><span>Protótipo v0.1 • Fonte oficial a integrar</span></div>
+</div>
+</main>
+</div>
+<script>
+const navButtons=[...document.querySelectorAll('.nav button')];
+function showPage(id,label){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=label;document.getElementById('sidebar').classList.remove('open');}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page,b.textContent.trim())));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('.filters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+const filter=(input,tbody)=>{const q=input.value.toLowerCase();[...tbody.querySelectorAll('tr')].forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')};
+document.getElementById('searchV').addEventListener('input',e=>filter(e.target,document.getElementById('vereadoresBody')));
+document.getElementById('searchP').addEventListener('input',e=>filter(e.target,document.getElementById('projetosBody')));
+document.getElementById('searchVote').addEventListener('input',e=>filter(e.target,document.getElementById('votacoesBody')));
+</script>
+</body>
+</html>
